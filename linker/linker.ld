@@ -5,6 +5,7 @@ SECTIONS
 {
   /* GRUB commonly loads the kernel at 1 MiB. */
   . = 1M;
+  __kernel_start = .;
 
   .multiboot2 ALIGN(8) : {
     KEEP(*(.multiboot2))
@@ -23,9 +24,12 @@ SECTIONS
   }
 
   .bss ALIGN(4K) : {
+    __bss_start = .;
     *(COMMON)
     *(.bss*)
+    __bss_end = .;
   }
+  __kernel_end = .;
 
   /DISCARD/ : {
     *(.comment*)

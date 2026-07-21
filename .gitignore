@@ -1,4 +1,4 @@
-.cashe/
+.cache/
 .direnv/
 .envrc
 out/

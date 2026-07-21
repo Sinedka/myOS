@@ -12,13 +12,21 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(myos_kernel
+  kernel/libc.c
+  kernel/print.c
+  kernel/mb2.c
+  kernel/mm/pmm.c
+  kernel/mm/vmm.c
+  kernel/mm/kheap.c
   arch/x86_64/vga.c
+  arch/x86_64/serial.c
   boot/boot.S
   kernel/kernel.c
 )
 
 target_include_directories(myos_kernel PRIVATE
   arch/x86_64
+  kernel
 )
 
 # freestanding x86_64 kernel (Multiboot2 + GRUB). GRUB enters 32-bit mode; boot/boot.S switches to long mode.
